@@ -6,13 +6,11 @@
 
 ## 安装与启动
 
-需要 Windows、带 Tkinter 的 Python 3.13，以及支持硬链接的本地磁盘，例如 NTFS。下载或克隆仓库后，在仓库根目录打开 PowerShell。
+1. 在 Windows 上安装 Python 3.13，保留 Tcl/Tk 和 pip 组件，并启用 Python 启动器 `py` 或将 Python 3.13 添加到 `PATH`。
+2. 下载仓库 ZIP 后完整解压到可写的本地目录。备份磁盘需支持硬链接，例如 NTFS。
+3. 双击解压目录里的 `start.bat`。首次运行会自动创建 `.venv` 并联网安装 `requirements.txt` 中的依赖。之后会复用可用的环境并直接打开后端窗口。
 
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\start.bat
-```
+如果移动过目录或复制过其他电脑的 `.venv`，启动脚本可能提示虚拟环境无法运行。重命名旧 `.venv` 后再次双击 `start.bat` 即可重建。已有备份和历史都在 `backups/`。
 
 在后端窗口选择电脑的**局域网 IPv4**，端口可保留 `8747`。设置 **4 位数字口令**（允许以 0 开头），点击「启动服务」。默认的 `127.0.0.1` 只接受电脑本机连接。请让手机和电脑处于同一可信网络，如需放行防火墙，请将端口限制在该网络内。
 
